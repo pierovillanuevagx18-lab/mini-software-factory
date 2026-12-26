@@ -1,0 +1,38 @@
+{
+  "triage": [
+    {
+      "ready": true,
+      "reason": "The task and its tests agree.",
+      "acceptance_criteria": [
+        "Half a cent rounds up",
+        "Percentages outside 0 to 100 raise ValueError"
+      ]
+    }
+  ],
+  "implement": [
+    {
+      "summary": "Add discounted().",
+      "files": [
+        {
+          "path": "cart.py",
+          "content": "def total(prices_cents: list[int]) -> int:\n    return sum(prices_cents)\n\n\ndef discounted(prices_cents: list[int], percent: int) -> int:\n    return round(total(prices_cents) * (100 - percent) / 100)\n"
+        }
+      ]
+    },
+    {
+      "summary": "Add discounted() with half-up rounding and input validation.",
+      "files": [
+        {
+          "path": "cart.py",
+          "content": "def total(prices_cents: list[int]) -> int:\n    return sum(prices_cents)\n\n\ndef discounted(prices_cents: list[int], percent: int) -> int:\n    if not 0 <= percent <= 100:\n        raise ValueError(\"percent must be between 0 and 100\")\n    # Integer math: round() would send 499.5 to the nearest even number.\n    return (total(prices_cents) * (100 - percent) + 50) // 100\n"
+        }
+      ]
+    }
+  ],
+  "review": [
+    {
+      "verdict": "approve",
+      "comments": []
+    }
+  ]
+}
